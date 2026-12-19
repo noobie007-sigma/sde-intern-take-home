@@ -1,6 +1,28 @@
 import pytest
+from fastapi.testclient import TestClient
 
+from app.main import create_app
 from app.repository import load
+
+
+@pytest.mark.parametrize("value", [None, "false", "TRUE", "true"])
+def test_docs_opt_in(monkeypatch, repo, value):
+    if value is None:
+        monkeypatch.delenv("ALCOVIA_ENABLE_DOCS", raising=False)
+    else:
+        monkeypatch.setenv("ALCOVIA_ENABLE_DOCS", value)
+
+    with TestClient(create_app(repo)) as client:
+        docs = client.get("/docs")
+        schema = client.get("/openapi.json")
+        assert client.get("/redoc").json()["error"]["code"] == "not_found"
+        if value == "true":
+            assert docs.status_code == schema.status_code == 200
+            assert "SwaggerUIBundle" in docs.text and "/openapi.json" in docs.text
+            assert schema.json()["info"]["title"] == "Alcovia Tool Service"
+        else:
+            for response in (docs, schema):
+                assert response.json()["error"]["code"] == "not_found"
 
 
 def test_discovery(client):

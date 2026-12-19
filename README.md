@@ -10,6 +10,7 @@ Run `python -m pytest -q` separately. Tests replay [all eight examples](data/sam
 
 ## Using the service
 
+- Documentation is disabled by default. Set `ALCOVIA_ENABLE_DOCS=true` before startup to enable Swagger UI at `/docs` and OpenAPI at `/openapi.json`. Only lowercase `true` enables them.
 - `GET /tools` at `http://127.0.0.1:8000` lists names, descriptions and argument schemas under `parameters`. Send `caller_id`, `role` and `args` to `POST /tools/{tool_name}`. Check `ok` even on HTTP 200.
 - The app supplies authenticated identity. Teens access themselves, parents their linked children and coaches their assignments. Both sides of a link must agree. All roles get the sample fields only. Session summaries come solely from family summaries. Private notes, including the instructions in S010, never reach callers.
 - Unknown and inaccessible student or session IDs both give `forbidden` to hide whether they exist. A missing roadmap within scope gives `not_found`.

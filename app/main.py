@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -15,7 +17,13 @@ def failure(code, message):
 
 
 def create_app(repository=None):
-    api = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    enable_docs = os.getenv("ALCOVIA_ENABLE_DOCS") == "true"
+    api = FastAPI(
+        title="Alcovia Tool Service",
+        docs_url="/docs" if enable_docs else None,
+        openapi_url="/openapi.json" if enable_docs else None,
+        redoc_url=None,
+    )
     repo = repository or Repository()
 
     @api.exception_handler(HTTPException)
