@@ -1,0 +1,38 @@
+# Local environments and editor state
+.venv/
+venv/
+env/
+ENV/
+.vscode/
+.idea/
+
+# Python and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.egg-info/
+build/
+dist/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+secrets.json
+credentials.json
+
+# Runtime actions
+actions_log.jsonl
+actions_log.jsonl.*
